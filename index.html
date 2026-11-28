@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChocoStore – Rank ChocoSMP</title>
+<meta name="description" content="Official ChocoSMP Store: Ranks, Keys and Shards for play.chocosmp.my.id.">
+<meta name="theme-color" content="#0e0e10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0e10;--card:#17171a;--card2:#1f1f24;--line:#2a2a30;--ink:#f2eee9;--muted:#a39d96;--acc:#d29a52;--accink:#1a1209;--err:#e8887d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root{--bg:#f6f2ed;--card:#fff;--card2:#efe8df;--line:#e0d6c9;--ink:#2a1d14;--muted:#6f6256;--acc:#9a5f1a;--accink:#fff;--err:#b23b2e;color-scheme:light}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.55 Nunito,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",Nunito,sans-serif;margin:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:10px;padding:10px 5vw;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.sp{flex:1}
+.hb{display:flex;align-items:center;gap:8px;font:800 15px Nunito,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;cursor:pointer}
+.hb:hover{border-color:var(--acc)}
+.hb b{background:var(--acc);color:var(--accink);border-radius:99px;padding:0 8px;font-size:13px}
+.av{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--acc);color:var(--accink);font-size:13px;font-weight:800}
+.pop{animation:pop .3s}@keyframes pop{50%{transform:scale(1.12)}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 5vw 60px}
+.hero{padding:48px 0 8px}
+.hero h1{font-size:clamp(40px,7vw,64px);letter-spacing:-.03em}
+.hero p{color:var(--muted);margin:6px 0 18px;font-size:18px}
+.ip{display:inline-flex;gap:10px;align-items:center;font:800 15px Nunito,sans-serif;color:var(--ink);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:9px 14px;cursor:pointer}
+.ip i{font-style:normal;color:var(--acc)}
+h2{font-size:28px;letter-spacing:-.02em;margin:44px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 18px 18px;transition:transform .2s,border-color .2s}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--kc)}
+.card:hover{transform:translateY(-3px);border-color:var(--kc)}
+.ico{width:76px;height:76px;display:grid;place-items:center;font-size:44px;border-radius:18px;background:color-mix(in srgb,var(--kc) 14%,transparent)}
+.nm{font-weight:800;font-size:24px}
+.nm.k{color:var(--kc)}
+.pr{font-weight:800;font-size:20px;margin-bottom:8px}
+.pk{list-style:none;margin:2px 0 16px;padding:0;width:100%;text-align:left;font-size:15px;color:var(--muted);flex:1}
+.pk li{position:relative;padding:3px 0 3px 22px}
+.pk li::before{content:"\2713";position:absolute;left:2px;color:var(--kc);font-weight:800}
+.qty{display:flex;gap:6px;margin:0 0 16px}
+.qty button{font:800 14px Nunito,sans-serif;padding:8px 10px;border-radius:9px;border:0;background:var(--card2);color:var(--ink);cursor:pointer}
+.qty button[aria-pressed="true"]{background:var(--kc);color:#111}
+.add{display:block;width:100%;margin-top:auto;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:800 15px Nunito,sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.card .add:hover{background:var(--kc);color:#111}
+.pri{background:var(--acc);color:var(--accink);border-color:transparent}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:48px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel h3{font-size:22px;margin-bottom:12px}
+.bar{height:10px;border-radius:99px;background:var(--card2);overflow:hidden;margin:10px 0 8px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.muted{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:26px 5vw;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px}
+footer a{color:var(--ink);font-weight:800}
+dialog{width:min(440px,92vw);max-height:90vh;overflow:auto;padding:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.mod{padding:22px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.mh h3{font-size:24px}
+.x{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:4px 8px}
+.seg{display:flex;gap:6px;margin:14px 0 4px}
+.seg button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:800 14px Nunito,sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--accink);border-color:transparent}
+label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
+input{width:100%;font:600 16px Nunito,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.err{color:var(--err);font-size:14px;min-height:20px;margin:6px 0 10px}
+.ci{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ci span:first-child{flex:1}
+.ci button{border:0;background:none;color:var(--err);font-size:17px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:14px 0}
+.sum{display:flex;gap:24px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin:10px 0}
+.sum small{display:block;color:var(--muted);font-weight:700}
+.row{display:flex;gap:10px}.row .add{margin-top:0}
+pre{white-space:pre-wrap;margin:12px 0;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font:600 14px/1.5 Nunito,sans-serif}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top" aria-label="ChocoStore"><svg viewBox="0 0 96 96" width="38" height="38" aria-hidden="true"><rect x="16" y="6" width="64" height="48" rx="8" fill="#7A4A35"></rect><rect x="20" y="10" width="26" height="17" rx="4" fill="#946048"></rect><rect x="50" y="10" width="26" height="17" rx="4" fill="#946048"></rect><rect x="20" y="30" width="26" height="17" rx="4" fill="#946048"></rect><rect x="50" y="30" width="26" height="17" rx="4" fill="#946048"></rect><rect x="12" y="50" width="72" height="40" rx="10" fill="#7FE0C3"></rect><rect x="10" y="44" width="76" height="14" rx="7" fill="#A9F0DB"></rect><path d="M48 65v17M39.5 73.5h17" stroke="#2A1810" stroke-width="5" stroke-linecap="round" fill="none"></path></svg><span>ChocoStore</span></a>
+  <span class="sp"></span>
+  <button class="hb" id="loginbtn" type="button"><span class="av" id="av" hidden></span><span id="lt">Login</span></button>
+  <button class="hb" id="cartbtn" type="button">Cart <b id="cc">0</b></button>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <h1>Store</h1>
+    <p>Upgrade your experience on ChocoSMP</p>
+    <button class="ip" id="ip" type="button" aria-label="Copy server IP">play.chocosmp.my.id:19142 <i id="ipn">Click to copy</i></button>
+  </section>
+
+  <h2>Ranks</h2>
+  <div class="grid" id="ranks"></div>
+  <h2>Crate keys</h2>
+  <div class="grid" id="keys"></div>
+  <h2>Shards</h2>
+  <div class="grid" id="shards"></div>
+
+  <div class="two">
+    <section class="panel">
+      <h3>Monthly Donations</h3>
+      <b id="raised"></b> <span class="muted" id="goalt"></span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pb"><i id="pf" style="width:0%"></i></div>
+      <span class="muted" id="sup"></span>
+    </section>
+    <section class="panel">
+      <h3>Recent Donations</h3>
+      <p class="muted" style="margin:0">No recent donations yet. Recent supporters appear here.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span>play.chocosmp.my.id &middot; Not associated with Mojang or Microsoft</span>
+  <a href="https://dc.gg/Chocosmp" target="_blank" rel="noopener">Join our Discord</a>
+</footer>
+
+<dialog id="dLogin"><div class="mod">
+  <div class="mh"><h3>Login</h3><button class="x" type="button" data-close aria-label="Close">&#10005;</button></div>
+  <p class="muted" style="margin:0">We need your username so your items are delivered to the right account.</p>
+  <div class="seg" role="group" aria-label="Edition"><button type="button" data-ed="Java" aria-pressed="true">JAVA</button><button type="button" data-ed="Bedrock" aria-pressed="false">BEDROCK</button></div>
+  <label for="un">Minecraft username</label>
+  <input id="un" autocomplete="off" maxlength="17" placeholder="e.g. Steve123">
+  <p class="err" id="uerr" role="alert"></p>
+  <button class="add pri" id="uc" type="button">Continue</button>
+</div></dialog>
+
+<dialog id="dCart"><div class="mod">
+  <div class="mh"><h3>Your Cart</h3><button class="x" type="button" data-close aria-label="Close">&#10005;</button></div>
+  <div id="cl"></div>
+  <div class="tot"><span>Total</span><b id="ct">Rp. 0</b></div>
+  <button class="add pri" id="checkout" type="button">Checkout</button>
+</div></dialog>
+
+<dialog id="dOrder"><div class="mod">
+  <div class="mh"><h3 id="oh">Confirm Order</h3><button class="x" type="button" data-close aria-label="Close">&#10005;</button></div>
+  <div id="obody">
+    <p class="muted" style="margin:0">Verify your account and items before payment.</p>
+    <div class="sum"><div><small>Player</small><b id="on"></b></div><div><small>Edition</small><b id="oe"></b></div></div>
+    <div id="ol"></div>
+    <div class="tot"><span>Total</span><b id="ot"></b></div>
+    <div class="row"><button class="add" type="button" data-close>Cancel</button><button class="add pri" id="pay" type="button">Confirm &amp; Pay</button></div>
+  </div>
+  <div id="odone" hidden>
+    <pre id="otext"></pre>
+    <p class="muted" style="margin:0 0 14px">Copy this order, open a Discord ticket and paste it there. An admin will send the payment details.</p>
+    <div class="row"><button class="add" id="ocopy" type="button">Copy order</button><a class="add pri" href="https://dc.gg/Chocosmp" target="_blank" rel="noopener">Open ticket</a></div>
+  </div>
+</div></dialog>
+
+<dialog id="dOut"><div class="mod">
+  <div class="mh"><h3>Confirm Log Out</h3><button class="x" type="button" data-close aria-label="Close">&#10005;</button></div>
+  <p class="muted">Are you sure you want to log out of <b id="outn"></b>?</p>
+  <div class="row"><button class="add" type="button" data-close>Cancel</button><button class="add pri" id="out" type="button">Log Out</button></div>
+</div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const rp=n=>"Rp. "+n.toLocaleString("id-ID");
+const base=["/hide","/echest","/craft","/feed"];
+const topPerks=[...base,"/repair hand","/repair all","/anvil","/fly","/flyspeed","Access to ALL kits","10 Home Slots"];
+const ranks=[
+ {n:"Choco",i:"\u{1F36B}",c:"#a0714f",p:5000,f:["/hide","/ec","/craft","/feed","Access to Choco Kit","5 Home Slots"]},
+ {n:"Choco+",i:"\u{1F36A}",c:"#c08a3e",p:10000,f:[...base,"/repair hand","Access to Choco & Choco+ Kit","7 Home Slots"]},
+ {n:"Guardian",i:"\u{1F6E1}\uFE0F",c:"#5f82a8",p:50000,f:topPerks},
+ {n:"Donatur",i:"\u{1F48E}",c:"#b0698a",p:200000,f:[...base,"/repair hand","/anvil","Access to ALL kits","7 Home Slots"]},
+ {n:"Donatur+",i:"\u{1F48E}",c:"#a8609a",p:250000,f:[...base,"/repair hand","/repair all","/anvil","Access to ALL kits","8 Home Slots"]},
+ {n:"Donatur++",i:"\u{1F48E}",c:"#9a5aaa",p:300000,f:[...base,"/repair hand","/repair all","/anvil","/fly","Access to ALL kits","9 Home Slots"]},
+ {n:"Donatur+++",i:"\u{1F451}",c:"#8a54b8",p:350000,f:[...base,"/repair hand","/repair all","/anvil","/fly","/flyspeed","Access to ALL kits","9 Home Slots"]},
+ {n:"Ultra Donatur",i:"\u{1F31F}",c:"#c9a24a",p:500000,f:topPerks},
+ {n:"Investor",i:"\u{1F4B0}",c:"#3f9a6e",p:750000,f:[...topPerks.slice(0,-1),"/rename","12 Home Slots"]}];
+const keyList=[{n:"Common",c:"#4f9d6a",p:2000},{n:"Prime",c:"#4a8fc2",p:6000},{n:"Crimson",c:"#c25a55",p:6000},{n:"Gold",c:"#c9a24a",p:8000},{n:"Amethyst",c:"#8a62c2",p:10000}];
+const shardPacks=[{a:300,p:5000},{a:1200,p:15000},{a:4500,p:40000},{a:10000,p:100000},{a:25000,p:240000}];
+const goal=4000000,raised=0,supporters=0;
+let user=null,edition="Java",after=null;const cart=[],kq={};
+try{user=JSON.parse(localStorage.getItem("choco_user"))}catch(e){}
+
+const sp=[[8,34,-20],[30,40,12],[44,24,-8],[18,16,24],[52,44,30],[6,52,8],[34,8,-30],[56,14,16],[22,56,-14],[46,56,22],[10,10,-6],[58,30,-24],[30,26,40],[40,48,-36]];
+function shardSvg(i){const n=[3,5,8,11,14][i];let g="";for(let j=0;j<n;j++){const[a,b,r]=sp[j];g+=`<g transform="translate(${a} ${b}) rotate(${r})"><rect width="30" height="10" rx="2" fill="url(#sg)"/><rect x="2" y="1.5" width="26" height="2.5" rx="1" fill="#ddd0f0" opacity=".6"/></g>`}return `<svg viewBox="0 0 96 72" width="${70+i*8}" height="${52+i*6}" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98ad6"/><stop offset="1" stop-color="#6b4a9e"/></linearGradient></defs>${g}</svg>`}
+const keySvg=()=>`<svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true" style="color:var(--kc)"><g transform="rotate(45 32 32)"><path fill="currentColor" fill-rule="evenodd" d="M4 20h22v22H4z M11 27h8v8h-8z"/><rect x="26" y="28" width="32" height="8" fill="currentColor"/><rect x="46" y="36" width="6" height="10" fill="currentColor"/><rect x="54" y="36" width="6" height="7" fill="currentColor"/><path d="M4 20h22v4H4z M26 28h32v3H26z" fill="#fff" opacity=".4"/><path d="M4 38h22v4H4z M26 34h32v2H26z M46 42h6v4h-6z M54 40h6v3h-6z" fill="#000" opacity=".3"/></g></svg>`;
+
+$("ranks").innerHTML=ranks.map((r,i)=>`<article class="card" style="--kc:${r.c}"><div class="ico" aria-hidden="true">${r.i}</div><h3 class="nm">${r.n}</h3><div class="pr">${rp(r.p)}</div><ul class="pk">${r.f.map(x=>`<li>${x}</li>`).join("")}</ul><button class="add" type="button" data-r="${i}">Add to Cart</button></article>`).join("");
+$("shards").innerHTML=shardPacks.map((s,i)=>`<article class="card" style="--kc:#8a62c2"><div class="ico" style="background:none;height:84px" aria-hidden="true">${shardSvg(i)}</div><h3 class="nm k">${s.a.toLocaleString("en-US")} Shards</h3><div class="pr">${rp(s.p)}</div><button class="add" type="button" data-s="${i}">Add to Cart</button></article>`).join("");
+function drawKeys(){$("keys").innerHTML=keyList.map((k,i)=>{const q=kq[i]||1;return `<article class="card" style="--kc:${k.c}"><div class="ico" style="background:none;height:84px">${keySvg()}</div><h3 class="nm k">${k.n}</h3><div class="pr">${rp(k.p*q)}</div><div class="qty" role="group" aria-label="Quantity">${[1,5,10,20].map(n=>`<button type="button" data-q="${i}:${n}" aria-pressed="${n==q}">${n}x</button>`).join("")}</div><button class="add" type="button" data-k="${i}">Add to Cart</button></article>`}).join("")}
+drawKeys();
+
+$("raised").textContent=rp(raised);$("goalt").textContent="/ "+rp(goal);
+const pct=Math.min(100,Math.round(raised/goal*100));$("pf").style.width=pct+"%";$("pb").setAttribute("aria-valuenow",pct);$("sup").textContent=pct+"% \u00B7 "+supporters+" supporters";
+
+function flash(b){const t=b.textContent;b.textContent="Added \u2713";setTimeout(()=>b.textContent=t,900)}
+function upd(){$("cc").textContent=cart.length;const b=$("cartbtn");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}
+const tot=()=>cart.reduce((s,x)=>s+x.p,0);
+function head(){if(user){$("av").hidden=false;$("av").textContent=user.name[0].toUpperCase();$("lt").textContent=user.name}else{$("av").hidden=true;$("lt").textContent="Login"}}
+head();
+
+document.addEventListener("click",e=>{
+ const t=e.target;let b;
+ if(b=t.closest("[data-r]")){const r=ranks[b.dataset.r];cart.push({n:"Rank "+r.n,p:r.p});upd();flash(b)}
+ else if(b=t.closest("[data-s]")){const s=shardPacks[b.dataset.s];cart.push({n:s.a.toLocaleString("en-US")+" Shards",p:s.p});upd();flash(b)}
+ else if(b=t.closest("[data-k]")){const i=b.dataset.k,k=keyList[i],n=kq[i]||1;cart.push({n:k.n+" Key x"+n,p:k.p*n});upd();flash(b)}
+ else if(b=t.closest("[data-q]")){const[i,n]=b.dataset.q.split(":");kq[i]=+n;drawKeys()}
+ else if(b=t.closest("[data-close]")){b.closest("dialog").close()}
+ else if(b=t.closest("[data-ed]")){edition=b.dataset.ed;document.querySelectorAll("[data-ed]").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+});
+
+$("ip").onclick=async()=>{try{await navigator.clipboard.writeText("play.chocosmp.my.id:19142");$("ipn").textContent="Copied"}catch(e){$("ipn").textContent="Copy manually"}setTimeout(()=>$("ipn").textContent="Click to copy",1800)};
+
+function openLogin(){$("uerr").textContent="";$("un").value=user?user.name:"";$("dLogin").showModal();$("un").focus()}
+$("loginbtn").onclick=()=>{if(user){$("outn").textContent=user.name;$("dOut").showModal()}else{after=null;openLogin()}};
+$("uc").onclick=()=>{
+ const v=$("un").value.trim();
+ const ok=edition==="Java"?/^[A-Za-z0-9_]{3,16}$/.test(v):/^\.?[A-Za-z0-9_ ]{3,16}$/.test(v);
+ if(!ok){$("uerr").textContent="This username is invalid. Use 3\u201316 letters, numbers or underscores.";return}
+ user={name:v,ed:edition};try{localStorage.setItem("choco_user",JSON.stringify(user))}catch(e){}
+ head();$("dLogin").close();if(after){const f=after;after=null;f()}
+};
+$("un").addEventListener("keydown",e=>{if(e.key==="Enter")$("uc").click()});
+$("out").onclick=()=>{user=null;try{localStorage.removeItem("choco_user")}catch(e){}head();$("dOut").close()};
+
+function renderCart(){
+ $("cl").innerHTML=cart.length?cart.map((x,i)=>`<div class="ci"><span>${x.n}</span><span>${rp(x.p)}</span><button type="button" data-rm="${i}" aria-label="Remove ${x.n}">\u2715</button></div>`).join(""):'<p class="muted">Your cart is empty.</p>';
+ $("ct").textContent=rp(tot());$("checkout").disabled=!cart.length;
+}
+$("cl").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;cart.splice(+b.dataset.rm,1);renderCart();upd()};
+$("cartbtn").onclick=()=>{renderCart();$("dCart").showModal()};
+
+function openOrder(){
+ $("on").textContent=user.name;$("oe").textContent=user.ed;
+ $("ol").innerHTML=cart.map(x=>`<div class="ci"><span>${x.n}</span><span>${rp(x.p)}</span></div>`).join("");
+ $("ot").textContent=rp(tot());$("obody").hidden=false;$("odone").hidden=true;$("oh").textContent="Confirm Order";$("dOrder").showModal();
+}
+$("checkout").onclick=()=>{if(!cart.length)return;$("dCart").close();if(user)openOrder();else{after=openOrder;openLogin()}};
+$("pay").onclick=()=>{
+ const id="CS-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ $("otext").textContent="CHOCOSTORE ORDER\nID: "+id+"\nUsername: "+user.name+" ("+user.ed+")\nItems:\n"+cart.map(x=>"- "+x.n+" ("+rp(x.p)+")").join("\n")+"\nTotal: "+rp(tot());
+ $("obody").hidden=true;$("odone").hidden=false;$("oh").textContent="Order ready";cart.length=0;upd();
+};
+$("ocopy").onclick=async()=>{const b=$("ocopy");try{await navigator.clipboard.writeText($("otext").textContent);b.textContent="Copied"}catch(e){b.textContent="Copy manually"}setTimeout(()=>b.textContent="Copy order",1800)};
+</script>
+</body>
+</html>
