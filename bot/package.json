@@ -1,0 +1,13 @@
+{
+  "name": "chocostore-bot",
+  "version": "1.0.0",
+  "description": "Bot Discord + API untuk membuat ticket otomatis dari order ChocoStore",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "discord.js": "^14.16.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ChocoStore – Rank ChocoSMP</title>
-<meta name="description" content="Official ChocoSMP Store: Ranks, Keys and Shards for play.chocosmp.my.id.">
+<meta name="description" content="Official ChocoSMP Store: Ranks, Keys and Shards for chocomc.my.id.">
 <meta name="theme-color" content="#0e0e10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,12 +78,74 @@ input{width:100%;font:600 16px Nunito,sans-serif;padding:11px 12px;border-radius
 .sum small{display:block;color:var(--muted);font-weight:700}
 .row{display:flex;gap:10px}.row .add{margin-top:0}
 pre{white-space:pre-wrap;margin:12px 0;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font:600 14px/1.5 Nunito,sans-serif}
+.nv{display:flex;gap:4px;margin-left:12px}
+.nv a{color:var(--muted);text-decoration:none;font-weight:800;font-size:15px;padding:7px 12px;border-radius:10px;transition:background .15s,color .15s}
+.nv a:hover{color:var(--ink);background:var(--card)}
+@media(max-width:640px){.nv{display:none}}
+.hero{position:relative;margin-top:22px;padding:46px 6vw 40px;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:radial-gradient(620px 260px at 88% -10%,color-mix(in srgb,var(--acc) 26%,transparent),transparent 70%),radial-gradient(440px 230px at 0% 115%,color-mix(in srgb,#7FE0C3 14%,transparent),transparent 70%),var(--card)}
+.hero::after{content:"\1F36B";position:absolute;right:5%;bottom:-24px;font-size:160px;line-height:1;opacity:.09;transform:rotate(-12deg);pointer-events:none}
+.kick{display:inline-flex;align-items:center;gap:8px;font:800 13px Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.kick::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--acc)}
+.hero h1{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:800 13px Nunito,sans-serif;color:var(--muted);padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line)}
+.ip{background:var(--acc);color:var(--accink);border:0;padding:12px 18px;font-size:17px;border-radius:14px;transition:transform .15s,box-shadow .15s}
+.ip:hover{transform:translateY(-2px);box-shadow:0 12px 28px -14px var(--acc)}
+.ip i{color:var(--accink);opacity:.7;font-weight:700;font-size:13px}
+.sh{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:52px 0 18px}
+.sh h2{margin:0}
+.sh p{margin:0;color:var(--muted);font-size:15px}
+.card{background-image:linear-gradient(180deg,color-mix(in srgb,var(--kc) 11%,transparent),transparent 130px)}
+.card:hover{box-shadow:0 16px 36px -22px var(--kc)}
+.ico{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kc) 30%,transparent)}
+.pr{color:var(--ink);font-size:21px}
+.bd{position:absolute;top:12px;right:12px;font:800 11px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--kc);color:#111}
+.add{transition:background .15s,color .15s,transform .1s}
+.add:active{transform:scale(.97)}
+.panel{background-image:linear-gradient(180deg,color-mix(in srgb,var(--acc) 8%,transparent),transparent 100px)}
+footer{margin-top:20px}
+.mq{overflow:hidden;white-space:nowrap;background:var(--acc);color:var(--accink);font:800 13px Nunito,sans-serif;padding:7px 0}
+.mq span{display:inline-block;padding-left:100%;animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.hero h1{background:linear-gradient(90deg,var(--ink),var(--acc),var(--ink));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:200% center}}
+.fl{position:absolute;font-size:30px;opacity:.55;animation:fl 7s ease-in-out infinite;pointer-events:none}
+@keyframes fl{50%{transform:translateY(-14px) rotate(8deg)}}
+.card{animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.09) 50%,transparent 60%);transform:translateX(-100%);transition:transform .7s}
+.card:hover::after{transform:translateX(100%)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:52px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.st b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--accink);margin-bottom:10px}
+.st h3{font-size:20px;margin-bottom:4px}
+.st p{margin:0;color:var(--muted);font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:800;transition:.25s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.logo svg{transition:transform .3s}.logo:hover svg{transform:rotate(-8deg) scale(1.12)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,70%) var(--my,30%),color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%);pointer-events:none}
+.hero h1{font-size:clamp(48px,10vw,92px)}
+.card:has(.bd){border-color:color-mix(in srgb,var(--kc) 60%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--kc) 28%,transparent),0 18px 40px -26px var(--kc)}
+.bd{animation:pl 2.4s ease-in-out infinite}
+@keyframes pl{50%{transform:scale(1.08)}}
+.pri{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 60%,#fff));box-shadow:0 10px 24px -14px var(--acc)}
+.cf{position:fixed;top:60vh;font-size:26px;z-index:60;pointer-events:none;animation:cf 1.6s ease-out forwards}
+@keyframes cf{0%{transform:translate(0,0)}40%{transform:translate(calc(var(--dx)*.6),var(--dy)) rotate(200deg)}100%{transform:translate(var(--dx),40vh) rotate(540deg);opacity:0}}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;transition:border-color .2s}
+.faq details[open]{border-color:var(--acc)}
+.faq summary{cursor:pointer;font-weight:800;font-size:17px}
+.faq p{margin:10px 0 0;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="mq" aria-hidden="true"><span>🍫 Welcome to ChocoStore • Server IP: chocomc.my.id • Orders open a Discord ticket automatically • Java &amp; Bedrock 🍫</span></div>
 <header class="top">
   <a class="logo" href="#top" aria-label="ChocoStore"><svg viewBox="0 0 96 96" width="38" height="38" aria-hidden="true"><rect x="16" y="6" width="64" height="48" rx="8" fill="#7A4A35"></rect><rect x="20" y="10" width="26" height="17" rx="4" fill="#946048"></rect><rect x="50" y="10" width="26" height="17" rx="4" fill="#946048"></rect><rect x="20" y="30" width="26" height="17" rx="4" fill="#946048"></rect><rect x="50" y="30" width="26" height="17" rx="4" fill="#946048"></rect><rect x="12" y="50" width="72" height="40" rx="10" fill="#7FE0C3"></rect><rect x="10" y="44" width="76" height="14" rx="7" fill="#A9F0DB"></rect><path d="M48 65v17M39.5 73.5h17" stroke="#2A1810" stroke-width="5" stroke-linecap="round" fill="none"></path></svg><span>ChocoStore</span></a>
+  <nav class="nv" aria-label="Sections"><a href="#sr">Ranks</a><a href="#sk">Keys</a><a href="#ss">Shards</a></nav>
   <span class="sp"></span>
   <button class="hb" id="loginbtn" type="button"><span class="av" id="av" hidden></span><span id="lt">Login</span></button>
   <button class="hb" id="cartbtn" type="button">Cart <b id="cc">0</b></button>
@@ -91,18 +153,26 @@ pre{white-space:pre-wrap;margin:12px 0;padding:12px;border-radius:12px;backgroun
 
 <main id="top" class="wrap">
   <section class="hero">
-    <h1>Store</h1>
-    <p>Upgrade your experience on ChocoSMP</p>
-    <button class="ip" id="ip" type="button" aria-label="Copy server IP">play.chocosmp.my.id:19142 <i id="ipn">Click to copy</i></button>
+    <span class="fl" style="right:18%;top:14%">🍪</span><span class="fl" style="right:9%;top:46%;animation-delay:-2s">✨</span><span class="fl" style="right:28%;bottom:12%;animation-delay:-4s">💎</span>
+    <span class="kick">Official store</span>
+    <h1>ChocoStore</h1>
+    <p>Level up your adventure on ChocoSMP with ranks, crate keys and shards.</p>
+    <button class="ip" id="ip" type="button" aria-label="Copy server IP">chocomc.my.id <i id="ipn">Click to copy</i></button>
+    <div class="chips"><span class="chip">Java &amp; Bedrock</span><span class="chip">Order via Discord ticket</span><span class="chip">Supports the server</span></div>
   </section>
 
-  <h2>Ranks</h2>
+  <div class="sh" id="sr"><h2>Ranks</h2><p>Permanent perks, kits and home slots.</p></div>
   <div class="grid" id="ranks"></div>
-  <h2>Crate keys</h2>
+  <div class="sh" id="sk"><h2>Crate keys</h2><p>Pick a quantity and open more crates.</p></div>
   <div class="grid" id="keys"></div>
-  <h2>Shards</h2>
+  <div class="sh" id="ss"><h2>Shards</h2><p>Stock up and spend them in-game.</p></div>
   <div class="grid" id="shards"></div>
 
+  <div class="steps">
+    <div class="st"><b>1</b><h3>Pick your items</h3><p>Add ranks, keys or shards to your cart.</p></div>
+    <div class="st"><b>2</b><h3>Enter your username</h3><p>Choose Java or Bedrock so we deliver to the right account.</p></div>
+    <div class="st"><b>3</b><h3>Ticket opens in Discord</h3><p>Checkout creates your ticket and an admin sends the payment details.</p></div>
+  </div>
   <div class="two">
     <section class="panel">
       <h3>Monthly Donations</h3>
@@ -115,10 +185,17 @@ pre{white-space:pre-wrap;margin:12px 0;padding:12px;border-radius:12px;backgroun
       <p class="muted" style="margin:0">No recent donations yet. Recent supporters appear here.</p>
     </section>
   </div>
+  <div class="sh" id="faq"><h2>FAQ</h2><p>Quick answers before you buy.</p></div>
+  <div class="faq">
+    <details><summary>How does checkout work?</summary><p>Add your items, enter your username and press Confirm &amp; Pay. A ticket is created in our Discord and an admin sends the payment details.</p></details>
+    <details><summary>Do you support Java and Bedrock?</summary><p>Yes. Pick your edition when you log in so your items go to the right account.</p></details>
+    <details><summary>What is the server IP?</summary><p>chocomc.my.id</p></details>
+    <details><summary>I need help with my order</summary><p>Open a ticket in our Discord and our team will help you.</p></details>
+  </div>
 </main>
 
 <footer>
-  <span>play.chocosmp.my.id &middot; Not associated with Mojang or Microsoft</span>
+  <span>chocomc.my.id &middot; Not associated with Mojang or Microsoft</span>
   <a href="https://dc.gg/Chocosmp" target="_blank" rel="noopener">Join our Discord</a>
 </footer>
 
@@ -144,14 +221,15 @@ pre{white-space:pre-wrap;margin:12px 0;padding:12px;border-radius:12px;backgroun
   <div id="obody">
     <p class="muted" style="margin:0">Verify your account and items before payment.</p>
     <div class="sum"><div><small>Player</small><b id="on"></b></div><div><small>Edition</small><b id="oe"></b></div></div>
-    <div id="ol"></div>
+    <label for="dc">Discord username (so we can add you to the ticket)</label><input id="dc" autocomplete="off" maxlength="40" placeholder="e.g. choco_fan">
+    <div id="ol" style="margin-top:10px"></div>
     <div class="tot"><span>Total</span><b id="ot"></b></div>
     <div class="row"><button class="add" type="button" data-close>Cancel</button><button class="add pri" id="pay" type="button">Confirm &amp; Pay</button></div>
   </div>
   <div id="odone" hidden>
-    <pre id="otext"></pre>
+    <p class="muted" id="tk" style="margin:0 0 4px;font-weight:800"></p><pre id="otext"></pre>
     <p class="muted" style="margin:0 0 14px">Copy this order, open a Discord ticket and paste it there. An admin will send the payment details.</p>
-    <div class="row"><button class="add" id="ocopy" type="button">Copy order</button><a class="add pri" href="https://dc.gg/Chocosmp" target="_blank" rel="noopener">Open ticket</a></div>
+    <div class="row"><button class="add" id="ocopy" type="button">Copy order</button><a class="add pri" id="tkgo" href="https://dc.gg/Chocosmp" target="_blank" rel="noopener">Open Discord</a></div>
   </div>
 </div></dialog>
 
@@ -161,21 +239,35 @@ pre{white-space:pre-wrap;margin:12px 0;padding:12px;border-radius:12px;backgroun
   <div class="row"><button class="add" type="button" data-close>Cancel</button><button class="add pri" id="out" type="button">Log Out</button></div>
 </div></dialog>
 
+<div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
+const API_URL=""; // set to your ticket bot, e.g. https://api.chocostore.id
+(()=>{const c=$("bg"),x=c.getContext("2d");if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;let w,h,p=[];const E=["\u{1F36B}","\u{1F36A}","\u2728","\u{1F48E}"];
+ function rs(){w=c.width=innerWidth;h=c.height=innerHeight;p=Array.from({length:Math.min(26,w/45|0)},()=>({x:Math.random()*w,y:Math.random()*h,s:10+Math.random()*16,v:.2+Math.random()*.5,e:E[Math.random()*4|0],r:Math.random()*6}))}
+ rs();addEventListener("resize",rs);
+ (function f(){x.clearRect(0,0,w,h);x.globalAlpha=.16;p.forEach(q=>{q.y-=q.v;q.r+=.004;if(q.y<-30){q.y=h+30;q.x=Math.random()*w}x.font=q.s+"px serif";x.save();x.translate(q.x,q.y);x.rotate(Math.sin(q.r)*.5);x.fillText(q.e,0,0);x.restore()});requestAnimationFrame(f)})()})();
+function boom(){for(let i=0;i<36;i++){const s=document.createElement("span");s.textContent=["\u{1F36B}","\u{1F36A}","\u2728","\u{1F48E}","\u{1F389}"][i%5];s.className="cf";s.style.cssText=`left:${50+(Math.random()-.5)*30}vw;--dx:${(Math.random()-.5)*80}vw;--dy:${-30-Math.random()*40}vh;animation-delay:${Math.random()*.2}s`;document.body.appendChild(s);setTimeout(()=>s.remove(),1900)}}
+document.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const c=e.target.closest&&e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateX(${-py*8}deg) rotateY(${px*8}deg) translateY(-4px)`});
+document.addEventListener("mouseout",e=>{const c=e.target.closest&&e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform=""});
+const hero=document.querySelector(".hero");hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();hero.style.setProperty("--mx",(e.clientX-r.left)+"px");hero.style.setProperty("--my",(e.clientY-r.top)+"px")});
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
+async function openTicket(o){const t=$("tk"),g=$("tkgo");
+ if(!API_URL){t.textContent="Ticket bot not connected yet. Copy your order and paste it in a Discord ticket.";return}
+ try{const r=await fetch(API_URL+"/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});if(!r.ok)throw 0;const d=await r.json();t.textContent="Ticket created! An admin will message you shortly.";g.href=d.url||g.href;g.textContent="Open ticket";toast("Ticket opened in Discord")}catch(e){t.textContent="Couldn't reach the ticket bot. Copy your order and open a ticket manually."}}
 const rp=n=>"Rp. "+n.toLocaleString("id-ID");
 const base=["/hide","/echest","/craft","/feed"];
 const topPerks=[...base,"/repair hand","/repair all","/anvil","/fly","/flyspeed","Access to ALL kits","10 Home Slots"];
 const ranks=[
  {n:"Choco",i:"\u{1F36B}",c:"#a0714f",p:5000,f:["/hide","/ec","/craft","/feed","Access to Choco Kit","5 Home Slots"]},
- {n:"Choco+",i:"\u{1F36A}",c:"#c08a3e",p:10000,f:[...base,"/repair hand","Access to Choco & Choco+ Kit","7 Home Slots"]},
- {n:"Guardian",i:"\u{1F6E1}\uFE0F",c:"#5f82a8",p:50000,f:topPerks},
+ {n:"Choco+",b:"Popular",i:"\u{1F36A}",c:"#c08a3e",p:10000,f:[...base,"/repair hand","Access to Choco & Choco+ Kit","7 Home Slots"]},
+ {n:"Guardian",b:"Best value",i:"\u{1F6E1}\uFE0F",c:"#5f82a8",p:50000,f:topPerks},
  {n:"Donatur",i:"\u{1F48E}",c:"#b0698a",p:200000,f:[...base,"/repair hand","/anvil","Access to ALL kits","7 Home Slots"]},
  {n:"Donatur+",i:"\u{1F48E}",c:"#a8609a",p:250000,f:[...base,"/repair hand","/repair all","/anvil","Access to ALL kits","8 Home Slots"]},
  {n:"Donatur++",i:"\u{1F48E}",c:"#9a5aaa",p:300000,f:[...base,"/repair hand","/repair all","/anvil","/fly","Access to ALL kits","9 Home Slots"]},
  {n:"Donatur+++",i:"\u{1F451}",c:"#8a54b8",p:350000,f:[...base,"/repair hand","/repair all","/anvil","/fly","/flyspeed","Access to ALL kits","9 Home Slots"]},
  {n:"Ultra Donatur",i:"\u{1F31F}",c:"#c9a24a",p:500000,f:topPerks},
- {n:"Investor",i:"\u{1F4B0}",c:"#3f9a6e",p:750000,f:[...topPerks.slice(0,-1),"/rename","12 Home Slots"]}];
+ {n:"Investor",b:"Top tier",i:"\u{1F4B0}",c:"#3f9a6e",p:750000,f:[...topPerks.slice(0,-1),"/rename","12 Home Slots"]}];
 const keyList=[{n:"Common",c:"#4f9d6a",p:2000},{n:"Prime",c:"#4a8fc2",p:6000},{n:"Crimson",c:"#c25a55",p:6000},{n:"Gold",c:"#c9a24a",p:8000},{n:"Amethyst",c:"#8a62c2",p:10000}];
 const shardPacks=[{a:300,p:5000},{a:1200,p:15000},{a:4500,p:40000},{a:10000,p:100000},{a:25000,p:240000}];
 const goal=4000000,raised=0,supporters=0;
@@ -186,7 +278,7 @@ const sp=[[8,34,-20],[30,40,12],[44,24,-8],[18,16,24],[52,44,30],[6,52,8],[34,8,
 function shardSvg(i){const n=[3,5,8,11,14][i];let g="";for(let j=0;j<n;j++){const[a,b,r]=sp[j];g+=`<g transform="translate(${a} ${b}) rotate(${r})"><rect width="30" height="10" rx="2" fill="url(#sg)"/><rect x="2" y="1.5" width="26" height="2.5" rx="1" fill="#ddd0f0" opacity=".6"/></g>`}return `<svg viewBox="0 0 96 72" width="${70+i*8}" height="${52+i*6}" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98ad6"/><stop offset="1" stop-color="#6b4a9e"/></linearGradient></defs>${g}</svg>`}
 const keySvg=()=>`<svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true" style="color:var(--kc)"><g transform="rotate(45 32 32)"><path fill="currentColor" fill-rule="evenodd" d="M4 20h22v22H4z M11 27h8v8h-8z"/><rect x="26" y="28" width="32" height="8" fill="currentColor"/><rect x="46" y="36" width="6" height="10" fill="currentColor"/><rect x="54" y="36" width="6" height="7" fill="currentColor"/><path d="M4 20h22v4H4z M26 28h32v3H26z" fill="#fff" opacity=".4"/><path d="M4 38h22v4H4z M26 34h32v2H26z M46 42h6v4h-6z M54 40h6v3h-6z" fill="#000" opacity=".3"/></g></svg>`;
 
-$("ranks").innerHTML=ranks.map((r,i)=>`<article class="card" style="--kc:${r.c}"><div class="ico" aria-hidden="true">${r.i}</div><h3 class="nm">${r.n}</h3><div class="pr">${rp(r.p)}</div><ul class="pk">${r.f.map(x=>`<li>${x}</li>`).join("")}</ul><button class="add" type="button" data-r="${i}">Add to Cart</button></article>`).join("");
+$("ranks").innerHTML=ranks.map((r,i)=>`<article class="card" style="--kc:${r.c}">${r.b?`<span class="bd">${r.b}</span>`:""}<div class="ico" aria-hidden="true">${r.i}</div><h3 class="nm">${r.n}</h3><div class="pr">${rp(r.p)}</div><ul class="pk">${r.f.map(x=>`<li>${x}</li>`).join("")}</ul><button class="add" type="button" data-r="${i}">Add to Cart</button></article>`).join("");
 $("shards").innerHTML=shardPacks.map((s,i)=>`<article class="card" style="--kc:#8a62c2"><div class="ico" style="background:none;height:84px" aria-hidden="true">${shardSvg(i)}</div><h3 class="nm k">${s.a.toLocaleString("en-US")} Shards</h3><div class="pr">${rp(s.p)}</div><button class="add" type="button" data-s="${i}">Add to Cart</button></article>`).join("");
 function drawKeys(){$("keys").innerHTML=keyList.map((k,i)=>{const q=kq[i]||1;return `<article class="card" style="--kc:${k.c}"><div class="ico" style="background:none;height:84px">${keySvg()}</div><h3 class="nm k">${k.n}</h3><div class="pr">${rp(k.p*q)}</div><div class="qty" role="group" aria-label="Quantity">${[1,5,10,20].map(n=>`<button type="button" data-q="${i}:${n}" aria-pressed="${n==q}">${n}x</button>`).join("")}</div><button class="add" type="button" data-k="${i}">Add to Cart</button></article>`}).join("")}
 drawKeys();
@@ -194,7 +286,7 @@ drawKeys();
 $("raised").textContent=rp(raised);$("goalt").textContent="/ "+rp(goal);
 const pct=Math.min(100,Math.round(raised/goal*100));$("pf").style.width=pct+"%";$("pb").setAttribute("aria-valuenow",pct);$("sup").textContent=pct+"% \u00B7 "+supporters+" supporters";
 
-function flash(b){const t=b.textContent;b.textContent="Added \u2713";setTimeout(()=>b.textContent=t,900)}
+function flash(b){toast("Added to cart");const t=b.textContent;b.textContent="Added \u2713";setTimeout(()=>b.textContent=t,900)}
 function upd(){$("cc").textContent=cart.length;const b=$("cartbtn");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}
 const tot=()=>cart.reduce((s,x)=>s+x.p,0);
 function head(){if(user){$("av").hidden=false;$("av").textContent=user.name[0].toUpperCase();$("lt").textContent=user.name}else{$("av").hidden=true;$("lt").textContent="Login"}}
@@ -210,7 +302,7 @@ document.addEventListener("click",e=>{
  else if(b=t.closest("[data-ed]")){edition=b.dataset.ed;document.querySelectorAll("[data-ed]").forEach(x=>x.setAttribute("aria-pressed",x===b))}
 });
 
-$("ip").onclick=async()=>{try{await navigator.clipboard.writeText("play.chocosmp.my.id:19142");$("ipn").textContent="Copied"}catch(e){$("ipn").textContent="Copy manually"}setTimeout(()=>$("ipn").textContent="Click to copy",1800)};
+$("ip").onclick=async()=>{try{await navigator.clipboard.writeText("chocomc.my.id");$("ipn").textContent="Copied"}catch(e){$("ipn").textContent="Copy manually"}setTimeout(()=>$("ipn").textContent="Click to copy",1800)};
 
 function openLogin(){$("uerr").textContent="";$("un").value=user?user.name:"";$("dLogin").showModal();$("un").focus()}
 $("loginbtn").onclick=()=>{if(user){$("outn").textContent=user.name;$("dOut").showModal()}else{after=null;openLogin()}};
@@ -238,9 +330,13 @@ function openOrder(){
 }
 $("checkout").onclick=()=>{if(!cart.length)return;$("dCart").close();if(user)openOrder();else{after=openOrder;openLogin()}};
 $("pay").onclick=()=>{
+ const dcu=$("dc").value.trim();
  const id="CS-"+Math.random().toString(36).slice(2,8).toUpperCase();
  $("otext").textContent="CHOCOSTORE ORDER\nID: "+id+"\nUsername: "+user.name+" ("+user.ed+")\nItems:\n"+cart.map(x=>"- "+x.n+" ("+rp(x.p)+")").join("\n")+"\nTotal: "+rp(tot());
+ const items=cart.map(x=>({name:x.n,price:x.p})),total=tot();
  $("obody").hidden=true;$("odone").hidden=false;$("oh").textContent="Order ready";cart.length=0;upd();
+ $("tk").textContent="Creating your Discord ticket…";
+ boom();openTicket({id,username:user.name,edition:user.ed,discord:dcu,items,total});
 };
 $("ocopy").onclick=async()=>{const b=$("ocopy");try{await navigator.clipboard.writeText($("otext").textContent);b.textContent="Copied"}catch(e){b.textContent="Copy manually"}setTimeout(()=>b.textContent="Copy order",1800)};
 </script>
