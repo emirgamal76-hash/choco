@@ -138,6 +138,15 @@ footer{margin-top:20px}
 .faq summary{cursor:pointer;font-weight:800;font-size:17px}
 .faq p{margin:10px 0 0;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:560px){.fr{grid-template-columns:1fr}}
+textarea,select{width:100%;font:600 16px Nunito,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:600}.chk input{width:auto;margin-top:4px}
+#sdone{display:none;margin-top:18px}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:28px 0 0}
+.tabs button{font:800 17px Nunito,sans-serif;padding:13px 28px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .15s,color .15s,transform .1s}
+.tabs button:hover{border-color:var(--acc)}.tabs button:active{transform:scale(.97)}
+.tabs button.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -145,7 +154,7 @@ footer{margin-top:20px}
 <div class="mq" aria-hidden="true"><span>🍫 Welcome to ChocoStore • Server IP: chocomc.my.id • Orders open a Discord ticket automatically • Java &amp; Bedrock 🍫</span></div>
 <header class="top">
   <a class="logo" href="#top" aria-label="ChocoStore"><svg viewBox="0 0 96 96" width="38" height="38" aria-hidden="true"><rect x="16" y="6" width="64" height="48" rx="8" fill="#7A4A35"></rect><rect x="20" y="10" width="26" height="17" rx="4" fill="#946048"></rect><rect x="50" y="10" width="26" height="17" rx="4" fill="#946048"></rect><rect x="20" y="30" width="26" height="17" rx="4" fill="#946048"></rect><rect x="50" y="30" width="26" height="17" rx="4" fill="#946048"></rect><rect x="12" y="50" width="72" height="40" rx="10" fill="#7FE0C3"></rect><rect x="10" y="44" width="76" height="14" rx="7" fill="#A9F0DB"></rect><path d="M48 65v17M39.5 73.5h17" stroke="#2A1810" stroke-width="5" stroke-linecap="round" fill="none"></path></svg><span>ChocoStore</span></a>
-  <nav class="nv" aria-label="Sections"><a href="#sr">Ranks</a><a href="#sk">Keys</a><a href="#ss">Shards</a></nav>
+  <nav class="nv" aria-label="Sections"><a href="#sr">Ranks</a><a href="#sk">Keys</a><a href="#ss">Shards</a><a href="#staff">Staff</a></nav>
   <span class="sp"></span>
   <button class="hb" id="loginbtn" type="button"><span class="av" id="av" hidden></span><span id="lt">Login</span></button>
   <button class="hb" id="cartbtn" type="button">Cart <b id="cc">0</b></button>
@@ -161,7 +170,8 @@ footer{margin-top:20px}
     <div class="chips"><span class="chip">Java &amp; Bedrock</span><span class="chip">Order via Discord ticket</span><span class="chip">Supports the server</span></div>
   </section>
 
-  <div class="sh" id="sr"><h2>Ranks</h2><p>Permanent perks, kits and home slots.</p></div>
+  <div class="tabs" role="tablist"><button type="button" role="tab" class="on" data-v="store">🛒 Beli Rank!</button><button type="button" role="tab" data-v="staff">📝 Apply Staff</button></div>
+  <div id="vStore"><div class="sh" id="sr"><h2>Ranks</h2><p>Permanent perks, kits and home slots.</p></div>
   <div class="grid" id="ranks"></div>
   <div class="sh" id="sk"><h2>Crate keys</h2><p>Pick a quantity and open more crates.</p></div>
   <div class="grid" id="keys"></div>
@@ -184,6 +194,30 @@ footer{margin-top:20px}
       <h3>Recent Donations</h3>
       <p class="muted" style="margin:0">No recent donations yet. Recent supporters appear here.</p>
     </section>
+  </div>
+  </div>
+  <div id="vStaff" hidden><div class="sh" id="staff"><h2>Staff Applications</h2><p>Help keep the server fun and fair. Requirement: at least 2 days of playtime.</p></div>
+  <div class="grid">
+    <article class="card" style="--kc:#5fb3e8"><div class="ico" aria-hidden="true">🛡️</div><h3 class="nm k">Helper</h3><ul class="pk"><li>Friendly and patient</li><li>Active in chat</li><li>Helps new players</li></ul><button class="add" type="button" data-p="0">Apply</button></article>
+    <article class="card" style="--kc:#e8b84f"><div class="ico" aria-hidden="true">⭐</div><h3 class="nm k">Sr Helper</h3><ul class="pk"><li>Helper experience</li><li>Guides new Helpers</li><li>Active every day</li></ul><button class="add" type="button" data-p="1">Apply</button></article>
+    <article class="card" style="--kc:#e8704f"><div class="ico" aria-hidden="true">⚔️</div><h3 class="nm k">Mod</h3><ul class="pk"><li>Knows the server rules</li><li>Fair and firm</li><li>Handles reports</li></ul><button class="add" type="button" data-p="2">Apply</button></article>
+    <article class="card" style="--kc:#b06be0"><div class="ico" aria-hidden="true">👑</div><h3 class="nm k">Sr Mod</h3><ul class="pk"><li>Mod experience</li><li>Handles serious cases</li><li>Trusted by the team</li></ul><button class="add" type="button" data-p="3">Apply</button></article>
+  </div>
+  <section class="panel" id="sform" style="margin-top:18px">
+    <h3>Application form</h3>
+    <div class="fr"><div><label for="sign">Minecraft username</label><input id="sign" autocomplete="off" maxlength="17" placeholder="e.g. Steve123"></div><div><label for="sdc">Discord username</label><input id="sdc" autocomplete="off" maxlength="40" placeholder="e.g. choco_fan"></div></div>
+    <div class="fr"><div><label for="sage">Age</label><input id="sage" type="number" min="1" max="99" placeholder="e.g. 16"></div><div><label for="splat">Edition</label><select id="splat"><option>Java</option><option>Bedrock</option></select></div></div>
+    <label for="spos">Position</label><select id="spos"><option>Helper</option><option>Sr Helper</option><option>Mod</option><option>Sr Mod</option></select>
+    <div class="fr"><div><label for="shr">Hours active per day</label><input id="shr" type="number" min="0" max="24" placeholder="e.g. 3"></div><div><label for="stm">Active time (WIB)</label><input id="stm" autocomplete="off" placeholder="e.g. 16.00 - 22.00"></div></div>
+    <label for="sexp">Staff experience</label><textarea id="sexp" placeholder="Which server, which role, how long. Write none if you have no experience."></textarea>
+    <label for="swhy">Why should we pick you?</label><textarea id="swhy" placeholder="Tell us why you want to join the team."></textarea>
+    <label for="scase">A player is suspected of cheating. What do you do?</label><textarea id="scase" placeholder="Explain your steps."></textarea>
+    <label class="chk"><input type="checkbox" id="s2d"><span>I have played on the server for at least 2 days.</span></label>
+    <label class="chk"><input type="checkbox" id="srule"><span>I agree to follow the staff rules and not abuse my access.</span></label>
+    <p class="err" id="serr" role="alert"></p>
+    <button class="add pri" id="sgo" type="button">Send application</button>
+    <div id="sdone"><p class="muted" style="margin:0 0 4px;font-weight:800">Application ready! Discord is opening. Open a ticket there and paste this application.</p><pre id="stext"></pre><div class="row"><button class="add" id="scopy" type="button">Copy application</button><a class="add pri" href="https://dc.gg/Chocosmp" target="_blank" rel="noopener">Open Discord</a></div><p class="muted" id="sok" style="margin:8px 0 0"></p></div>
+  </section>
   </div>
   <div class="sh" id="faq"><h2>FAQ</h2><p>Quick answers before you buy.</p></div>
   <div class="faq">
@@ -339,6 +373,23 @@ $("pay").onclick=()=>{
  boom();openTicket({id,username:user.name,edition:user.ed,discord:dcu,items,total});
 };
 $("ocopy").onclick=async()=>{const b=$("ocopy");try{await navigator.clipboard.writeText($("otext").textContent);b.textContent="Copied"}catch(e){b.textContent="Copy manually"}setTimeout(()=>b.textContent="Copy order",1800)};
+(function(){var g=function(i){return document.getElementById(i)},v=function(i){return g(i).value.trim()};
+document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){g("spos").selectedIndex=+b.dataset.p;g("sform").scrollIntoView({behavior:"smooth"})}});
+g("sgo").onclick=function(){var need=[["sign","Minecraft username"],["sdc","Discord username"],["sage","Age"],["shr","Hours per day"],["stm","Active time"],["sexp","Experience"],["swhy","Your reason"],["scase","The cheating answer"]],e=g("serr");
+for(var i=0;i<need.length;i++){if(!v(need[i][0])){e.textContent=need[i][1]+" is required.";g(need[i][0]).focus();return}}
+if(!g("s2d").checked){e.textContent="You need at least 2 days of playtime to apply.";return}
+if(!g("srule").checked){e.textContent="Please accept the staff rules first.";return}
+e.textContent="";
+g("stext").textContent="STAFF APPLICATION\nPosition: "+g("spos").value+"\nIGN: "+v("sign")+" ("+g("splat").value+")\nDiscord: "+v("sdc")+"\nAge: "+v("sage")+"\nActive: "+v("shr")+" hrs/day, "+v("stm")+" WIB\n\nExperience:\n"+v("sexp")+"\n\nWhy me:\n"+v("swhy")+"\n\nCheating case:\n"+v("scase")+"\n\nPlaytime: at least 2 days\nAgrees to the staff rules";
+g("sdone").style.display="block";g("sok").textContent="";g("sdone").scrollIntoView({behavior:"smooth"});
+try{navigator.clipboard.writeText(g("stext").textContent).then(function(){g("sok").textContent="Copied! Now open a ticket in our Discord and paste it there."},function(){g("sok").textContent="Open a ticket in our Discord and paste your application there."})}catch(x){g("sok").textContent="Open a ticket in our Discord and paste your application there."}
+window.open("https://dc.gg/Chocosmp","_blank","noopener")};
+g("scopy").onclick=function(){var o=g("sok"),m="Select the text and copy it manually.";try{navigator.clipboard.writeText(g("stext").textContent).then(function(){o.textContent="Copied! Paste it in a Discord ticket."},function(){o.textContent=m})}catch(x){o.textContent=m}}})();
+(function(){var t=document.querySelectorAll(".tabs button"),a=document.getElementById("vStore"),b=document.getElementById("vStaff");
+function show(v){a.hidden=v!=="store";b.hidden=v!=="staff";t.forEach(function(x){var on=x.dataset.v===v;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)})}
+t.forEach(function(x){x.onclick=function(){show(x.dataset.v);window.scrollTo({top:0,behavior:"smooth"})}});
+document.querySelectorAll(".nv a").forEach(function(l){l.addEventListener("click",function(){show(l.getAttribute("href")==="#staff"?"staff":"store")})});
+document.querySelectorAll("[data-p]").forEach(function(x){x.addEventListener("click",function(){show("staff")})})})();
 </script>
 </body>
 </html>
